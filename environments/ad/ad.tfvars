@@ -36,7 +36,7 @@ tags = {
 }
 
 # One SG per prefix list. 20 AD ports x CIDRs must stay under the 100-rule
-# quota: on_prem 2x20=40, aws_shared 1x20=20, azure 4x20=80.
+# quota: on_prem 2x20=40, aws_shared 4x20=80, azure 4x20=80.
 ad_security_groups = {
   on_prem = {
     groups = {
@@ -46,7 +46,9 @@ ad_security_groups = {
   }
   aws_shared = {
     groups = {
-      aws_shared = ["10.202.0.0/16"]
+      # 10.202/16 = sharedtools (DCs' own VPC); 10.192/15 prod, 10.196/15 staging,
+      # 10.200/15 devtest (shared VPCs from 493948371351, reach the DCs via TGW + FortiGate).
+      aws_shared = ["10.202.0.0/16", "10.192.0.0/15", "10.196.0.0/15", "10.200.0.0/15"]
     }
   }
   azure = {
