@@ -81,6 +81,23 @@ resource "aws_vpc_security_group_ingress_rule" "mgn_test_sg_smb" {
   tags = merge(var.tags, { Name = "mgn-test-sg-smb" })
 }
 
+# Same unmanaged mgn-test-sg as above; RPC so PDQ (cs-remote3 only) can deploy and patch.
+resource "aws_vpc_security_group_ingress_rule" "mgn_test_sg_pdq_rpc" {
+  for_each = {
+    "135"         = { from_port = 135, to_port = 135, description = "RPC endpoint mapper (PDQ) from cs-remote3" }
+    "49152-65535" = { from_port = 49152, to_port = 65535, description = "RPC dynamic ports (PDQ) from cs-remote3" }
+  }
+
+  security_group_id = "sg-01088e3be56d47a72"
+  description       = each.value.description
+  ip_protocol       = "tcp"
+  from_port         = each.value.from_port
+  to_port           = each.value.to_port
+  cidr_ipv4         = "10.168.70.104/32"
+
+  tags = merge(var.tags, { Name = "mgn-test-sg-pdq-rpc" })
+}
+
 resource "aws_instance" "s_emts01_dat1_w" {
   ami           = "ami-0f534974106934085"
   instance_type = "m5.2xlarge"
