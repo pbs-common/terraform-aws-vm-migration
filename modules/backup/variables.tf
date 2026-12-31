@@ -58,3 +58,9 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "use_aws_default_service_role" {
+  description = "Run the backup selections as role/service-role/AWSBackupDefaultServiceRole (created here with the AWS managed backup and restore policies), the only role the org SCP Deny-Snapshot-And-Backup-Deletion exempts. The per-vault service role is kept until nothing references it."
+  type        = bool
+  default     = false
+}
