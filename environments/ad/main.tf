@@ -267,6 +267,8 @@ module "backup" {
 
   windows_vss = var.windows_vss
 
+  use_aws_default_service_role = true
+
   tags = var.tags
 }
 
